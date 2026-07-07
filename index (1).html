@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="fVPxeTDV-hpzCZxu9ao9EsJFWwP3J-yaBxudM8qiHyw" />
+  <title>Theresa Henkel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    
+    :root {
+      --serif:  'Lora', Georgia, serif;
+      --mono:   'DM Mono', monospace;
+      --bg:     #eeeeee;
+      --fg:     #393e46;
+      --mid:    #b55400;
+      --accent: #596e79;
+      --rule:   #dfd3c3;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--serif);
+      font-size: 22px;          /* war: 18px */
+      line-height: 1.8;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ─── Nav ───────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 68px;             /* war: 56px */
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      z-index: 100;
+    }
+
+.nav-inner {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 14rem;   /* war: 5rem */
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3rem;
+  align-items: center;
+}
+    .nav-links {
+      display: flex;
+      flex-direction: row;
+      gap: 2.5rem;              /* war: 1rem */
+      justify-content: flex-end;
+    }
+
+    .nav-name {
+      font-size: 1.1rem;        /* war: 0.85rem */
+      font-family: var(--serif);
+      letter-spacing: 0.05em;
+      color: var(--fg);
+    }
+
+    nav a {
+      font-size: 1.1rem;        /* war: 0.9rem */
+      font-family: var(--serif);
+      color: var(--fg);
+      letter-spacing: 0.02em;
+      padding: 0.2rem 0;
+      transition: color 0.2s;
+    }
+   nav a:hover {
+  color: var(--mid);   
+  text-decoration: none;
+}
+
+    /* ─── Main ──────────────────────────────────────────────── */
+main {
+  margin: 68px auto 0;
+  max-width: 100%;
+  padding: 5rem 14rem 8rem;   /* war: 5rem 8rem 8rem */
+  text-align: left;
+}
+
+    /* ─── About ─────────────────────────────────────────────── */
+    #about {
+      padding: 5rem 0 0 0;
+      border-bottom: none;
+    }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 380px;   /* war: 280px */
+  gap: 1.5rem;
+  align-items: start;
+  padding-bottom: 5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+    .hero-text h1 {
+      font-size: 3.5rem;        /* war: 2.4rem */
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+      line-height: 1.15;
+    }
+
+    .hero-text .role {
+      font-size: 1.3rem;        /* war: 1rem */
+      color: var(--mid);
+      margin-bottom: 1.4rem;
+      font-style: italic;
+    }
+
+    .affiliations {
+      font-size: 1.05rem;       /* war: 0.88rem */
+      font-family: var(--serif);
+      color: #596e79;
+      line-height: 2.2;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-text p {
+      font-size: 1.15rem;       /* war: 1rem */
+      max-width: 720px;
+      margin: 0 0 1.5rem 0;
+      color: var(--fg);
+      text-align: justify;
+    }
+
+    .cv-link {
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: 1.1rem;        /* war: 1rem */
+      color: var(--fg);
+      border: 1px solid var(--mid);
+      padding: 0.6rem 1.6rem;   /* war: 0.5rem 1.2rem */
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, color 0.2s;
+    }
+    .cv-link:hover {
+      background: var(--rule);
+      color: #fff;
+      text-decoration: none;
+    }
+
+.hero-photo {
+  position: relative;
+  padding-bottom: 16px;
+  padding-right: 16px;
+}
+
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  border: 2px solid var(--rule);   /* gleiche Farbe wie Trennlinien */
+  z-index: 0;
+}
+
+.hero-photo img {
+  position: relative;
+  width: 100%;
+  display: block;
+  filter: grayscale(15%);
+  border: none;
+  z-index: 1;
+}
+    /* ─── Sections ──────────────────────────────────────────── */
+    section { padding: 5rem 0; border-bottom: 1px solid var(--rule); }
+    section:last-child { border-bottom: none; }
+
+    .section-num {
+      font-family: var(--serif);
+      font-size: 0.95rem;       /* war: 0.75rem */
+      letter-spacing: 0.1em;
+      color: var(--mid);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-sub {
+      font-family: var(--serif);
+      font-size: 1rem;          /* war: 0.8rem */
+      color: var(--mid);
+      margin-bottom: 3rem;
+      letter-spacing: 0.04em;
+    }
+
+    section h2 {
+      font-size: 2.6rem;        /* war: 1.9rem */
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ─── Papers ────────────────────────────────────────────── */
+    .paper-group-title {
+      font-family: var(--serif);
+      font-size: 1rem;          /* war: 0.78rem */
+      letter-spacing: 0.1em;
+      color: #596e79;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.5rem;
+      margin-bottom: 2rem;
+      margin-top: 3rem;
+    }
+
+    .paper { margin-bottom: 2.8rem; }
+
+    .paper h3 {
+      font-size: 1.3rem;        /* war: 1.05rem */
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .paper .coauthors {
+      font-size: 1.05rem;       /* war: 0.88rem */
+      color: var(--mid);
+      font-style: italic;
+      margin-bottom: 0.3rem;
+    }
+
+    .paper .venue {
+      display: inline-block;
+      border: 1px solid var(--mid);
+      padding: 0.4rem 1rem;
+      border-radius: 3px;
+      font-size: 1rem;          /* war: 0.82rem */
+      color: #596e79;
+    }
+
+    /* ─── Talks ─────────────────────────────────────────────── */
+    .talks-block { margin-bottom: 2.5rem; }
+    .talks-block p { font-size: 1.15rem; color: var(--fg); }
+
+    /* ─── Teaching ──────────────────────────────────────────── */
+    .teaching-block { margin-bottom: 2.5rem; }
+    .teaching-block .inst {
+      font-family: var(--serif);
+      font-size: 1rem;          /* war: 0.8rem */
+      color: var(--mid);
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.04em;
+    }
+    .teaching-block ul { list-style: none; font-size: 1.15rem; }
+    .teaching-block ul li { padding: 0.25rem 0; }
+    .teaching-block ul li::before { content: '→ '; color: var(--mid); }
+
+    .level {
+      font-size: 0.95rem;       /* war: 0.78rem */
+      color: #596e79;
+      margin-left: 0.3rem;
+    }
+
+    /* ─── Contact Box ───────────────────────────────────────── */
+    .contact-box {
+      background: #596e79;
+      color: #eeeeee;
+      border-radius: 4px;
+      padding: 3rem 4rem;       /* war: 2.5rem 3rem */
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      font-size: 1.1rem;        /* war: 0.96rem */
+    }
+
+    .contact-box h3 {
+      font-family: var(--serif);
+      font-size: 1rem;          /* war: 0.78rem */
+      letter-spacing: 0.08em;
+      color: var(--bg);
+      margin-bottom: 0.6rem;
+    }
+
+    .contact-box p { color: var(--bg); }
+
+    /* ─── Mobile ────────────────────────────────────────────── */
+   @media (max-width: 900px) {
+  nav { height: auto; }
+  .nav-inner { padding: 1rem 2rem; grid-template-columns: 1fr; gap: 0.5rem; height: auto; }
+  .nav-links { justify-content: flex-start; flex-wrap: wrap; gap: 1rem; }
+  main { padding: 2rem 2rem 4rem; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;   /* Text zuerst, dann Foto */
+  }
+
+  .hero-photo {
+    display: block;
+    width: 70%;
+    margin: 2rem auto 0;      /* zentriert unter dem Text */
+  }
+
+  .contact-box { grid-template-columns: 1fr; padding: 2rem; }
+}
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-name">Theresa Henkel</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#talks">Talks</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- About -->
+  <section id="about">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Theresa Henkel</h1>
+        <div class="role">PhD Candidate in Economics</div>
+        <div class="affiliations">
+          University of Potsdam ·  Berlin School of Economics <br>
+        </div>
+        <p>I am a PhD Candidate at the Department of Economics of the University of Potsdam and the Berlin School of Economics.
+          I'm also a member of the Center for Economic Policy Analysis (CEPA Potsdam).
+          My research lies in the field of applied microeconomics, with a primary focus on the economics of labour, education and migration.
+        </p>
+        <a class="cv-link" href="CV (3).pdf" target="_blank">Curriculum Vitae</a>
+      </div>
+      <div class="hero-photo">
+        <img src="Foto.JPG" alt="Theresa Henkel" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section id="research">
+    <div class="section-num">01</div>
+    <h2>Research</h2>
+    <div class="section-sub">Applied Microeconomics · Education · Migration · Labour</div>
+
+    <div class="paper-group-title">Work in Progress</div>
+
+    <div class="paper">
+      <h3>Zooming into the Education Production Function: Does Content Format Matter for Student Learning?</h3>
+      <div class="coauthors">With Marianna Battaglia, Rebecca Edwards, Anna Person and Thomas Siedler</div>
+      <div class="venue">Draft in preparation</div>
+    </div>
+
+    <div class="paper">
+      <h3>Migration Opportunities and Human Capital Development</h3>
+      <div class="coauthors">Single Author</div>
+      <div class="venue">Draft in preparation</div>
+    </div>
+
+  </section>
+
+  <!-- Talks -->
+  <section id="talks">
+    <div class="section-num">02</div>
+    <h2>Talks &amp; Conferences</h2>
+    <div class="talks-block">
+      <p><span style="color: var(--mid);">2025</span><br>14. CEPA Mini Workshop, Potsdam</p>
+    </div>
+  </section>
+
+  <!-- Teaching -->
+  <section id="teaching">
+    <div class="section-num">03</div>
+    <h2>Teaching</h2>
+    <div class="teaching-block">
+      <div class="inst">Universität Potsdam · 2022–Present</div>
+      <ul>
+        <li>
+          Introduction to Economics
+          <span class="level">[Undergraduate]</span>
+        </li>
+        <li>
+          Education Economics
+          <span class="level">[Undergraduate]</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Get in Touch</h2>
+   <div class="contact-box">
+  <div>
+    <h3>Email</h3>
+    <p>theresa.henkel[at]uni-potsdam.de</p>
+  </div>
+  <div>
+    <h3>Address</h3>
+    <p>
+      c/o Universität Potsdam<br>
+      Prof. f. VWL, insb. Wirtschaftspolitik<br>
+      August-Bebel-Str. 89<br>
+      14482 Potsdam
+    </p>
+  </div>
+</div>
+  </section>
+
+</main>
+
+</body>
+</html>
